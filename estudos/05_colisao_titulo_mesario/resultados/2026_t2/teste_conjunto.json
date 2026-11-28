@@ -1,0 +1,14 @@
+{
+  "secoes_com_colisao": 6101,
+  "secoes_com_colisao_anomalas": 362,
+  "proporcao_anomala": 0.05933453532207835,
+  "taxa_anomala_sem_colisao_mesmos_estratos": 0.06503732195902201,
+  "esperado_permutacao": 419.965,
+  "p_permutacao": 0.9992,
+  "reps": 10000,
+  "razao_teste_conjunto": 0.861976593287536,
+  "secoes_com_colisao_sem_painel_completo": 0,
+  "G1": 365,
+  "G2": 5736,
+  "nota": "G3 (varredura nacional sem colisao) nao e feito neste estudo; e a pergunta do Estudo 03. Ausencia de colisao nao inocenta as demais secoes do pais."
+}

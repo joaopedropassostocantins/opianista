@@ -1,0 +1,402 @@
+{
+  "escopo": "2o turno de 2026, 25/10/2026",
+  "secoes_quadro": 517179,
+  "secoes_sem_arquivo": 18001,
+  "logs_validos": 499178,
+  "logs_relogio_inconsistente": 8,
+  "logs_erro_leitura": 0,
+  "secoes_com_log": 499178,
+  "registros_N": 3799442,
+  "ocorrencias_titulo_secao": 1992767,
+  "titulos_unicos": 1987827,
+  "tentativas_invalidas": 535327,
+  "bloqueios_ja_registrado": 188870,
+  "conferencias_biometricas_coincide": 880799,
+  "conferencias_biometricas_nao_coincide": 306641,
+  "registros_titulo_DV_invalido": 0,
+  "registros_nao_eleitor_da_secao": 0.6766475182408365,
+  "taxa_rejeicao_DV": 0.11833990289676077,
+  "nota_N": "N = registros de presenca em secoes principais com log lido (agregadas sem arquivo proprio nao tem urna; ver reconciliacao em registro/reconciliacao_N_2t2026.md)",
+  "data_corte_catalogo": "25/10/2026 23:22:31",
+  "loo": true,
+  "titulos_excluidos": 4811,
+  "titulos_erro_aceito_excluidos_de_D": 7149,
+  "registros_excluidos": 19499,
+  "pares_quase_dup_excluidos": 9,
+  "p1": 0.10303197556688107,
+  "p1_IC95_quase_dup": [
+    0.09967963222310794,
+    0.10646832225124585
+  ],
+  "p1_por_tipo": {
+    "sub_uf": 0.0007689522465276755,
+    "sub_corpo": 0.00776085190251813,
+    "sub_dv": null,
+    "trans": 0.0013641997370954831,
+    "omissao": 0.09295905133292691,
+    "salto": 0.00010057368560537438,
+    "gemeo": 7.83466622074914e-05
+  },
+  "pesos_caminho": {
+    "sub_uf": 0.007463238885762471,
+    "sub_corpo": 0.0753246927453151,
+    "sub_dv": 0.0,
+    "trans": 0.01324054721449014,
+    "omissao": 0.902234969498226,
+    "salto": 0.0009761405141658092,
+    "gemeo": 0.0007604111420404075
+  },
+  "p2_por_tipo": {
+    "sub_uf": 0.006772222222222222,
+    "sub_corpo": 0.017930555555555557,
+    "sub_dv": 0.0,
+    "trans": 0.011239732454225687,
+    "omissao": 0.009289893130375008,
+    "salto": 0.011506246965799327,
+    "gemeo": 0.10708670712534141
+  },
+  "p2_ponderado": 0.010024304592662868,
+  "quase_duplicados": 3793,
+  "quase_duplicados_usados_em_p1": 3570,
+  "quase_dup_por_tipo": {
+    "omissao": 2985,
+    "sub_corpo": 481,
+    "trans": 53,
+    "gemeo": 29,
+    "sub_uf": 18,
+    "salto": 4
+  },
+  "visibilidade_d": 0.9097501068941569,
+  "quase_dup_por_mil_registros_por_uf": {
+    "ac": 1.577,
+    "al": 0.791,
+    "am": 0.868,
+    "ap": 1.128,
+    "ba": 1.134,
+    "ce": 0.868,
+    "df": 0.754,
+    "es": 1.066,
+    "go": 1.11,
+    "ma": 1.374,
+    "mg": 1.112,
+    "ms": 0.896,
+    "mt": 0.869,
+    "pa": 0.798,
+    "pb": 0.972,
+    "pe": 1.084,
+    "pi": 0.991,
+    "pr": 0.762,
+    "rj": 1.124,
+    "rn": 0.862,
+    "ro": 0.61,
+    "rr": 0.787,
+    "rs": 0.936,
+    "sc": 0.987,
+    "se": 0.774,
+    "sp": 0.98,
+    "to": 1.385,
+    "zz": 0.23
+  },
+  "quase_dup_indice_dispersao_por_secao": 1.006637917063958,
+  "D": 3.0164730298456065e-05,
+  "D_mesma_secao": 5.683619307025904e-07,
+  "via1_esperado_N_p1_D": 11.808406443430572,
+  "via2": {
+    "central": {
+      "lambda_total": 12.030899216395364,
+      "media_colisoes": 22.4412,
+      "media_bloqueios": 0.2218
+    },
+    "p1_x0.5_ou_D_x0.5": {
+      "lambda_total": 6.015449608197682,
+      "media_colisoes": 11.2105,
+      "media_bloqueios": 0.117
+    },
+    "D_x1.5": {
+      "lambda_total": 18.046348824593046,
+      "media_colisoes": 33.4745,
+      "media_bloqueios": 0.328
+    },
+    "p1_x2": {
+      "lambda_total": 24.061798432790727,
+      "media_colisoes": 44.411,
+      "media_bloqueios": 0.4345
+    },
+    "p1_pelas_tentativas_invalidas": {
+      "lambda_total": 16.618858156733083,
+      "media_colisoes": 31.032,
+      "media_bloqueios": 0.3115
+    }
+  },
+  "via1_via2_divergencia": 0.4738068176643596,
+  "via3_segunda_ordem": 0.12,
+  "via3_reps": 50,
+  "total_descritivo": {
+    "unidade": "TOTAL(todas_as_faixas,descritivo)",
+    "observado": 5092,
+    "esperado": 22.4412,
+    "nulo_IC95_inf": 10.0,
+    "nulo_IC95_sup": 36.0,
+    "p_sim_maior_igual": 0.0,
+    "razao": 226.90408712546568,
+    "razao_IC95_inf": 220.7141305792062,
+    "razao_IC95_sup": 233.22362729310044,
+    "razao_sobre_limite_superior": 141.44444444444446
+  },
+  "validacao_bloqueio": {
+    "numerador": "somente classe 2 (erro_digitacao_para_outro_mesario_da_secao)",
+    "classe2_observada": 61,
+    "classe2_esperada": 0.2218,
+    "classe2_IC95_por_cenario": {
+      "central": [
+        0.0,
+        1.0
+      ],
+      "p1_x0.5_ou_D_x0.5": [
+        0.0,
+        1.0
+      ],
+      "D_x1.5": [
+        0.0,
+        2.0
+      ],
+      "p1_x2": [
+        0.0,
+        2.0
+      ],
+      "p1_pelas_tentativas_invalidas": [
+        0.0,
+        2.0
+      ]
+    },
+    "faixa_aceitacao": [
+      0.0,
+      2.0
+    ],
+    "classe2_dentro_do_previsto": false,
+    "sensibilidade_janela_reinicio": {
+      "15min": 62,
+      "60min": 61,
+      "30min": 61,
+      "classe2_estavel": false
+    },
+    "descricao_bloqueios": {
+      "por_classe": {
+        "redigitacao_ciclo_posterior": 148920,
+        "redigitacao_imediata": 35697,
+        "bloqueio_pos_reinicio": 4192,
+        "erro_digitacao_para_outro_mesario_da_secao": 61
+      },
+      "por_regra_temporal": {
+        "bloqueio_por_erro": 148959,
+        "redigitacao": 35719,
+        "bloqueio_pos_reinicio": 4192
+      },
+      "classe4_por_momento": {
+        "durante": 143867,
+        "antes": 4917,
+        "apos": 136
+      },
+      "padrao_pre_primeiro_voto_15_60min": 5791
+    },
+    "razao_classe2_por_colisao_prevista": 0.009883606937240432,
+    "razao_classe2_por_colisao_observada": 0.011979575805184604
+  },
+  "concentracao": {
+    "secoes_envolvidas": 6101,
+    "fracao_secoes_envolvidas": 0.012222093121091075,
+    "max_por_secao": 9,
+    "p_sim_max_por_secao": 0.0,
+    "indice_dispersao_por_secao": 3.2973584040147053,
+    "locais_envolvidos": 2786,
+    "fracao_locais_envolvidos": 0.029155068126164214,
+    "max_por_local": 16,
+    "p_sim_max_por_local": 0.0,
+    "chi2_uf": 1082.5878989125179,
+    "gl_uf": 27,
+    "p_chi2_uf": 7.310261587367707e-211,
+    "casos_em_uf_sem_suporte_no_nulo": 0
+  },
+  "horarios": {
+    "fracao_apos_9h": 0.49553381786062267,
+    "fracao_apos_17h": 0.458958447056173,
+    "limiar": 0.05,
+    "estratificar_por_periodo": true
+  },
+  "previsao_densidade": {
+    "spearman_D_uf_vs_colisoes_por_registro": 0.042692939244663386,
+    "p": 0.8292152528855748
+  },
+  "classificacao_colisoes": {
+    "mesmo_predio_<1km": 4322,
+    "erro_digitacao_indicado_por_biometria_nao_coincidente": 572,
+    "residuo_sem_explicacao_no_log": 128,
+    "dono_conferido_por_biometria_em_uma_ponta": 61,
+    "erro_digitacao_evidenciado_por_quase_duplicado": 9
+  },
+  "classificacao_bloqueios": {
+    "redigitacao_ciclo_posterior": 148920,
+    "redigitacao_imediata": 35697,
+    "bloqueio_pos_reinicio": 4192,
+    "erro_digitacao_para_outro_mesario_da_secao": 61
+  },
+  "caso_nominal": [
+    {
+      "uf_a": "ba",
+      "mun_a": "34436",
+      "municipio_a": "CASA NOVA",
+      "zona_a": "0066",
+      "secao_a": "0249",
+      "uf_b": "ba",
+      "mun_b": "38075",
+      "municipio_b": "PORTO SEGURO",
+      "zona_b": "0122",
+      "secao_b": "0643",
+      "ts_a": "25/10/2026 17:03:15",
+      "ts_b": "25/10/2026 07:13:07|25/10/2026 17:02:54",
+      "delta_s": 21,
+      "faixa_intervalo": "<60s",
+      "distancia_km": 804.703,
+      "faixa_distancia": "C_>50km",
+      "mesmo_local_votacao": false,
+      "eleitor_secao_a": "0",
+      "eleitor_secao_b": "1",
+      "biometria_a": "sem_conferencia",
+      "biometria_b": "coincide|nao_coincide",
+      "quase_dup_na_secao_a": "",
+      "quase_dup_na_secao_b": "",
+      "tipo_erro_a": "",
+      "tipo_erro_b": "",
+      "n_registros_a": 1,
+      "n_registros_b": 2,
+      "periodo": "pos_17h",
+      "local_a": "1996",
+      "local_b": "1546",
+      "modelo_urna_a": "UE2022",
+      "modelo_urna_b": "UE2020",
+      "outros_titulos_compartilhados": 0,
+      "velocidade_exigida_kmh": 137949.04170297118,
+      "mesarios_secao_a": 5,
+      "mesarios_secao_b": 4,
+      "convocacao_individual": "nao_verificavel(base_publica_agregada_por_zona)",
+      "caso_nominal_porto_seguro_casa_nova": true,
+      "exclusao": "",
+      "classificacao": "erro_digitacao_indicado_por_biometria_nao_coincidente"
+    }
+  ],
+  "veredito": {
+    "A_<1km": {
+      "veredito_mecanismo": "modelo_de_digitacao_rejeitado(classe2_fora_do_previsto)",
+      "fragil_na_sensibilidade": false,
+      "observado": 4875,
+      "esperado": 0.6678,
+      "nulo_IC95": [
+        0.0,
+        4.0
+      ],
+      "razao_O_E": 7300.089847259659,
+      "razao_IC95": [
+        7096.589643563177,
+        7507.945116948137
+      ],
+      "veredito_magnitude": "o observado excede o maximo explicavel por este mecanismo em 1218.75 vezes",
+      "magnitude_e_piso": true,
+      "observacao": "faixa A: veredito proprio; casos nao explicados caso a caso em teste_caso.py"
+    },
+    "B_1-50km": {
+      "veredito_mecanismo": "modelo_de_digitacao_rejeitado(classe2_fora_do_previsto)",
+      "fragil_na_sensibilidade": false,
+      "observado": 195,
+      "esperado": 5.0409,
+      "nulo_IC95": [
+        0.0,
+        12.0
+      ],
+      "razao_O_E": 38.683568410402906,
+      "razao_IC95": [
+        33.44436455405674,
+        44.51070845112181
+      ],
+      "veredito_magnitude": "o observado excede o maximo explicavel por este mecanismo em 16.25 vezes",
+      "magnitude_e_piso": true,
+      "observacao": ""
+    },
+    "C_>50km": {
+      "veredito_mecanismo": "modelo_de_digitacao_rejeitado(classe2_fora_do_previsto)",
+      "fragil_na_sensibilidade": true,
+      "observado": 19,
+      "esperado": 16.5196,
+      "nulo_IC95": [
+        6.0,
+        29.0
+      ],
+      "razao_O_E": 1.1501489140172885,
+      "razao_IC95": [
+        0.6924647790725399,
+        1.7961000007013237
+      ],
+      "veredito_magnitude": "o observado corresponde a 0.66 do maximo explicavel por este mecanismo",
+      "magnitude_e_piso": true,
+      "observacao": ""
+    },
+    "ND": {
+      "veredito_mecanismo": "modelo_de_digitacao_rejeitado(classe2_fora_do_previsto)",
+      "fragil_na_sensibilidade": false,
+      "observado": 3,
+      "esperado": 0.2129,
+      "nulo_IC95": [
+        0.0,
+        2.0
+      ],
+      "razao_O_E": 14.091122592766556,
+      "razao_IC95": [
+        2.905928242816352,
+        41.18023987666662
+      ],
+      "veredito_magnitude": "o observado excede o maximo explicavel por este mecanismo em 1.50 vezes",
+      "magnitude_e_piso": true,
+      "observacao": "faixa sem coordenada, descritiva"
+    },
+    "unidade:sp": {
+      "observado": 817,
+      "esperado": 4.4812,
+      "nulo_IC95": [
+        0.0,
+        11.024999999999636
+      ],
+      "excesso": true
+    },
+    "unidade:G_eleitorado>=10mi": {
+      "observado": 1321,
+      "esperado": 5.2392,
+      "nulo_IC95": [
+        0.0,
+        12.0
+      ],
+      "excesso": true
+    },
+    "unidade:M_eleitorado_4-10mi": {
+      "observado": 1851,
+      "esperado": 8.0222,
+      "nulo_IC95": [
+        2.0,
+        17.0
+      ],
+      "excesso": true
+    },
+    "unidade:P_eleitorado<4mi": {
+      "observado": 1103,
+      "esperado": 4.6986,
+      "nulo_IC95": [
+        0.0,
+        12.0
+      ],
+      "excesso": true
+    },
+    "concentracao": {
+      "achado_de_concentracao": true,
+      "nota": "nao e absorvido pelo veredito de volume"
+    },
+    "familia_1_nulo_mal_especificado": "compativel"
+  }
+}

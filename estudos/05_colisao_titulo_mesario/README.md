@@ -94,12 +94,15 @@ Tudo o que e baixado ou gerado com titulo em claro fica em `data/` e
 
 ## Status
 
+Relatorio: [relatorio.md](relatorio.md). Resultados com titulos pseudonimizados: `resultados/2026_t2/`.
+
 | Etapa | Situacao |
 |-------|----------|
 | Fase 0 (vocabulario, regra de validacao) | Concluida |
-| Piloto de parametros (2.000 secoes, sem colisoes) | Concluido |
-| Pre-registro e congelamento do codigo | Concluido (2026-11-25) |
-| Censo 2026 1T e 2T (100% das secoes; 2T aprovado pelo proponente em 25/11/2026, decisao D4) | Em execucao |
-| Censo 2022 1T e 2T (linha de base) | Em execucao |
-| 2018 | Nao executavel: pacotes nao publicados pelo TSE |
-| Simulacao, teste de caso e relatorio | Pendente do censo |
+| Pre-registro, emendas 04 a 07 e errata E06-1 | Registrados em `protocolos/REGISTRO.md` |
+| Censo do 2T 2026 (499.178 secoes com log) | Concluido |
+| Parametros congelados (commit 31ead13) | Concluido |
+| Teste completo, painel local, teste conjunto, votos e teste de caso | Concluidos |
+| Relatorio do 2T 2026 | Publicado |
+| Comparacao com o 2T 2022 | Pendente: censo de 2022 parcial (cerca de 41%), pausado |
+| 2018 | Nao executavel: pacotes nao publicados pelo TSE; vigia diario ate a diplomacao |

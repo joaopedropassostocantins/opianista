@@ -20,7 +20,8 @@ import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CHAVE = os.path.join(ROOT, "data", "chave_pseudonimo.bin")
-COLUNAS_TITULO = ["titulo", "titulo_a", "titulo_b", "quase_dup_na_secao_a", "quase_dup_na_secao_b"]
+COLUNAS_TITULO = ["titulo", "titulo_a", "titulo_b", "quase_dup_na_secao_a", "quase_dup_na_secao_b",
+                  "titulos_vizinhos_registrados"]
 
 
 def chave():
