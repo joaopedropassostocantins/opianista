@@ -221,20 +221,26 @@ def main():
         linhas.append(x)
     P = pd.DataFrame(linhas)
     P["local_key"] = P.uf + "-" + P.mun + "-" + P.zona + "-" + P.local.astype(str)
-    tam_local = P.groupby("local_key").size()
+    tam_local = P.groupby("local_key").size()  # tamanho real do local (todas as secoes), antes de restringir ao cache
+    P = P[P.log_no_cache].reset_index(drop=True)  # so secoes com log no cache entram no painel (errata E06-1)
+    idx_local = P.groupby("local_key").indices
+    idx_zm = P.groupby(["uf", "mun", "zona", "modelo"]).indices
+    col = P.colisao.values.astype(bool)
+    valores = {m: (P[m].values.astype(float) if m in P else np.full(len(P), np.nan)) for m in METRICAS + ["porta_estreita"]}
+    linhas_p = P.to_dict("records")
     zs = []
-    for r in P.to_dict("records"):
+    for i, r in enumerate(linhas_p):
         if tam_local[r["local_key"]] >= MIN_LOCAL:
-            viz = P[(P.local_key == r["local_key"]) & (~P.colisao) & (P.sec != r["sec"])]
+            cand = idx_local[r["local_key"]]
             criterio = "mesmo_local"
         else:
-            viz = P[(P.uf == r["uf"]) & (P.mun == r["mun"]) & (P.zona == r["zona"]) & (P.modelo == r["modelo"]) &
-                    (~P.colisao) & (P.sec != r["sec"])]
+            cand = idx_zm[(r["uf"], r["mun"], r["zona"], r["modelo"])]
             criterio = "mesma_zona_e_modelo"
+        viz = cand[(~col[cand]) & (cand != i)]
         z = dict(sec=r["sec"], criterio_vizinhas=criterio, n_vizinhas=len(viz))
         for m in METRICAS + ["porta_estreita"]:
             n = r.get(TAXAS[m]) if m in TAXAS else None
-            z[f"z_{m}"] = z_robusto(r.get(m, np.nan), viz[m].values if m in viz else [], n)
+            z[f"z_{m}"] = z_robusto(r.get(m, np.nan), valores[m][viz], n)
         zs.append(z)
     P = P.merge(pd.DataFrame(zs), on="sec")
     out = lambda m: P[f"z_{m}"].abs() > LIMIAR
