@@ -85,6 +85,21 @@ def rajada(horas, ts_contestado):
     return obs, z_robusto(obs, janelas)
 
 
+def _metricas_secao(args):
+    (sec, uf, mun, zona, secao), base, ano, turno = args
+    fs = [f for f in glob.glob(os.path.join(base, uf, mun, zona, secao, "*")) if f.endswith((".jez", ".logjez"))]
+    mtr = None
+    for f in fs:
+        txt, _ = ler_logd(f)
+        m = metricas_painel(txt, ano, turno)
+        if mtr is None:
+            mtr = m
+        else:
+            for k in m:
+                mtr[k] = mtr[k] + m[k]
+    return sec, mtr
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ano", type=int)
@@ -157,22 +172,32 @@ def main():
         ap2["sec"] = ap2.SG_UF.str.lower() + "-" + ap2.CD_MUNICIPIO.str.zfill(5) + "-" + ap2.NR_ZONA.str.zfill(4) + "-" + ap2.NR_SECAO.str.zfill(4)
         for s, v in zip(ap2.sec, pd.to_numeric(ap2.QT_APTOS)):
             bu.setdefault(s, {})["aptos"] = float(v)
-    # metricas do log (cache)
+    # metricas do log (cache): extracao paralela e retomavel (um JSON por linha; secoes ja feitas sao puladas)
     base = os.path.join(ROOT, "data", "raw", f"cache_{a.ano}_t{a.turno}")
+    p_met = os.path.join(ROOT, "data", "outputs", f"{a.ano}_t{a.turno}", "painel_metricas_cache.jsonl")
+    feitas = {}
+    if os.path.exists(p_met):
+        for ln in open(p_met, encoding="utf-8"):
+            try:
+                d = json.loads(ln)
+                feitas[d["sec"]] = d["m"]
+            except Exception:
+                pass  # linha truncada por reinicio: a secao sera refeita
+    pend = [(r["sec"], r["uf"], r["mun"], r["zona"], r["secao"]) for r in geo.to_dict("records") if r["sec"] not in feitas]
+    if pend:
+        from multiprocessing import Pool
+        with Pool(4) as pool, open(p_met, "a", encoding="utf-8") as fh:
+            for i, (sec, m) in enumerate(pool.imap_unordered(
+                    _metricas_secao, [(t, base, a.ano, a.turno) for t in pend], chunksize=64), 1):
+                fh.write(json.dumps(dict(sec=sec, m=m)) + "\n")
+                feitas[sec] = m
+                if i % 5000 == 0:
+                    fh.flush()
+                    print(f"metricas {i}/{len(pend)}", flush=True)
     linhas = []
     for r in geo.to_dict("records"):
         s = r["sec"]
-        fs = [f for f in glob.glob(os.path.join(base, r["uf"], r["mun"], r["zona"], r["secao"], "*"))
-              if f.endswith((".jez", ".logjez"))]
-        mtr = None
-        for f in fs:
-            txt, _ = ler_logd(f)
-            m = metricas_painel(txt, a.ano, a.turno)
-            if mtr is None:
-                mtr = m
-            else:
-                for k in m:
-                    mtr[k] = mtr[k] + m[k]
+        mtr = feitas.get(s)
         b = bu.get(s, {})
         x = dict(sec=s, uf=r["uf"], mun=r["mun"], zona=r["zona"], secao=r["secao"], local=r["local"],
                  modelo=modelo.get(s, ""), colisao=s in trat, log_no_cache=mtr is not None)
